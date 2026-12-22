@@ -190,11 +190,6 @@ export default function Scoreboard() {
 
       <div className="content">
         <section className="scorecard">
-          {game.dieSides === 20 && (
-            <p className="d20-notice d20-scorecard-notice" role="status">
-              {t.d20Notice}
-            </p>
-          )}
           <ScoreTable
             players={game.players}
             onScoreChange={setScore}
