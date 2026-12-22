@@ -4,7 +4,8 @@
 >
 > AI model: **Copilot Fusion Standard**
 
-UltraYatzy is a responsive local Yatzy scoreboard built with Next.js and React.
+UltraYatzy is a responsive local Yatzy scoreboard built with Next.js and React.  
+Usable on any device here: https://jerbsh.github.io/UltraYatzy/
 
 ## Features
 
@@ -31,14 +32,14 @@ The upper-section bonus is awarded when the upper-section total reaches:
 
 The bonus is 50 points.
 
-| Die | Upper categories | Bonus threshold |
-|---|---|---:|
-| d4 | 1–4 | 30 |
-| d6 | 1–6 | 63 |
-| d8 | 1–8 | 108 |
-| d10 | 1–10 | 165 |
-| d12 | 1–12 | 234 |
-| d20 | 1–20 | 315 (1.5× multiplier) |
+| Die | Upper categories |       Bonus threshold |
+| --- | ---------------- | --------------------: |
+| d4  | 1–4              |                    30 |
+| d6  | 1–6              |                    63 |
+| d8  | 1–8              |                   108 |
+| d10 | 1–10             |                   165 |
+| d12 | 1–12             |                   234 |
+| d20 | 1–20             | 315 (1.5× multiplier) |
 
 For d20 games, the lower section replaces Small Straight and Large Straight with Row of 3, Row of 4, and Row of 5. Score inputs allow up to 100 points per box.
 
