@@ -8,6 +8,7 @@ import {
   upperCategoryIdsForSides,
   upperTotal,
   lowerCategoryIdsForSides,
+  scoreLimit,
 } from "../lib/yatzy";
 import { createGame, createPlayer, normalizeGame } from "../lib/game";
 import { categoryNamesByLanguage, texts } from "../lib/i18n";
@@ -70,6 +71,14 @@ test("uses d20 row categories and keeps straights out", () => {
   assert.ok(d20Categories.includes("rowOf5"));
   assert.ok(!d20Categories.includes("smallStraight"));
   assert.ok(!d20Categories.includes("largeStraight"));
+});
+
+test("allows at least five times the die maximum in every box", () => {
+  for (const sides of [4, 6, 8, 10, 12, 20]) {
+    assert.equal(scoreLimit(sides), sides * 5);
+  }
+  assert.equal(scoreLimit(20), 100);
+  assert.equal(scoreLimit(8), 40);
 });
 
 test("provides complete setup translations", () => {

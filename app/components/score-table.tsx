@@ -7,6 +7,7 @@ import {
   lowerCategoryIdsForSides,
   lowerTotal,
   bonusThreshold,
+  scoreLimit,
   upperCategoryIdsForSides,
   upperTotal,
 } from "@/lib/yatzy";
@@ -37,7 +38,7 @@ export default function ScoreTable({
   const lowerCategories = lowerCategoryIdsForSides(dieSides);
 
   function scoreRow(category: CategoryId) {
-    const isUpperCategory = upperCategoryIdsForSides(dieSides).includes(category);
+    const maxScore = scoreLimit(dieSides);
     return (
       <tr key={category}>
         <th scope="row">{categoryNames[category]}</th>
@@ -49,7 +50,7 @@ export default function ScoreTable({
                 className="score-input"
                 type="number"
                 min={0}
-                max={dieSides === 20 ? 100 : isUpperCategory ? dieSides * 5 : 50}
+                max={maxScore}
                 inputMode="numeric"
                 value={value ?? ""}
                 placeholder="–"
@@ -61,12 +62,6 @@ export default function ScoreTable({
                   }
                   const next = Number(event.target.value);
                   if (Number.isFinite(next)) {
-                    const maxScore =
-                      dieSides === 20
-                        ? 100
-                        : isUpperCategory
-                          ? dieSides * 5
-                          : 50;
                     onScoreChange(
                       player.id,
                       category,

@@ -92,6 +92,10 @@ export function bonusThreshold(sides: number): number {
   return sides === 20 ? 1.5 * upperSum : 3 * upperSum;
 }
 
+export function scoreLimit(sides: number): number {
+  return sides * 5;
+}
+
 export const lowerCategoryIds: CategoryId[] = [
   "onePair",
   "twoPairs",
