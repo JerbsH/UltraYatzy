@@ -187,8 +187,28 @@ select:focus-visible,
 }
 
 @media (max-width: 640px) {
-  .setup-app { place-items: start center; }
-  .setup-card { padding: 20px; }
+  .setup-app {
+    width: 100%;
+    max-width: 100vw;
+    place-items: start center;
+    padding: 12px;
+  }
+  .setup-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 20px;
+  }
+  .setup-brand {
+    flex-wrap: wrap;
+  }
+  .setup-brand .setup-language {
+    width: 100%;
+    margin-left: 0;
+  }
+  .setup-brand .setup-language select {
+    width: 100%;
+  }
   .setup-names { grid-template-columns: 1fr; }
 }
 
@@ -325,6 +345,9 @@ tbody th small {
   .header-actions { width: 100%; justify-content: flex-end; }
   .header-actions .outline-button { width: 88px; min-width: 88px; padding: 0 4px; font-size: 12px; }
   .content { padding: 12px; }
+  .scorecard {
+    width: 100%;
+  }
   .brand-mark { width: 38px; height: 38px; }
   .brand h1 { font-size: 20px; }
   table {
