@@ -2,8 +2,7 @@
 
 > This application is an experiment made with AI using GitHub Copilot in Visual Studio Code.
 >
-> AI model: **Copilot Fusion Standard**  
-> Free plan usage at creation: **53% — 106.6 of 200 credits used**
+> AI model: **Copilot Fusion Standard**
 
 UltraYatzy is a responsive local Yatzy scoreboard built with Next.js and React.
 
