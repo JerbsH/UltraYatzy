@@ -66,6 +66,12 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## GitHub Pages deployment
+
+The repository is configured for static export under the `/UltraYatzy` base path.
+Pushing to `main` runs the GitHub Actions workflow in
+`.github/workflows/deploy-pages.yml` and publishes `out/` with GitHub Pages.
+
 ## Validation
 
 Run unit tests:
