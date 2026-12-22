@@ -260,6 +260,8 @@ thead th:first-child {
   width: 180px;
   padding-left: 20px;
   text-align: left;
+  left: 0;
+  z-index: 6;
 }
 thead th:not(:first-child), tbody th, tbody td {
   border-left: 1px solid var(--line);
@@ -309,6 +311,9 @@ tbody th {
   color: #4e4a53;
   font-size: 12px;
   text-align: left;
+  position: sticky;
+  left: 0;
+  z-index: 4;
 }
 tbody th small {
   display: block;
