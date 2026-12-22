@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UltraYatzy
 
-## Getting Started
+> This application is an experiment made with AI using GitHub Copilot in Visual Studio Code.
+>
+> AI model: **Copilot Fusion Standard**  
+> Free plan usage at creation: **53% — 106.6 of 200 credits used**
 
-First, run the development server:
+UltraYatzy is a responsive local Yatzy scoreboard built with Next.js and React.
+
+## Features
+
+- New-game setup with 1–10 players
+- Custom player names
+- Dice sizes: d4, d6, d8, d10, d12, and d20
+- Dynamic upper-section categories based on the selected die
+- Automatic upper, bonus, lower, and grand totals
+- Automatic saved game state in the browser
+- Reset scores for the current game
+- End game and return to setup
+- Read-only player names in the scoreboard
+- One-player mobile scoreboard view with horizontal scrolling
+- Sticky category and section headings on mobile
+- English, Finnish, Swedish, and German interface translations
+
+## Bonus calculation
+
+The upper-section bonus is awarded when the upper-section total reaches:
+
+```text
+3 × sum(1 through dieSides)
+```
+
+The bonus is 50 points.
+
+| Die | Upper categories | Bonus threshold |
+|---|---|---:|
+| d4 | 1–4 | 30 |
+| d6 | 1–6 | 63 |
+| d8 | 1–8 | 108 |
+| d10 | 1–10 | 165 |
+| d12 | 1–12 | 234 |
+| d20 | 1–20 | 630 |
+
+## Supported languages
+
+- English
+- Finnish
+- Swedish
+- German
+
+The language selector is available on the setup screen. The selection is saved with the game state.
+
+## Getting started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run unit tests:
 
-## Learn More
+```bash
+npm test
+```
 
-To learn more about Next.js, take a look at the following resources:
+Run lint:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Create a production build:
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+```
