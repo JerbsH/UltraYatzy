@@ -371,11 +371,6 @@ tbody th small {
   table {
     table-layout: fixed;
   }
-  thead th:first-child, tbody th {
-    position: sticky;
-    left: 0;
-    z-index: 2;
-  }
   thead th:first-child, tbody th { width: 150px; }
   thead th:not(:first-child), tbody td {
     width: 150px;
