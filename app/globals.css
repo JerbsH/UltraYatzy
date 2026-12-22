@@ -186,6 +186,21 @@ select:focus-visible,
   box-shadow: 0 8px 18px rgba(112,64,223,.18);
 }
 
+.d20-notice {
+  margin: 12px 0 0;
+  border-left: 4px solid var(--purple);
+  border-radius: 8px;
+  background: #f1ecff;
+  color: #4c3a72;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.d20-scorecard-notice {
+  margin: 12px 12px 0;
+}
+
 @media (max-width: 640px) {
   .setup-app {
     width: 100%;

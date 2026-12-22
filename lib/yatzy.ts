@@ -25,6 +25,9 @@ export type CategoryId =
   | "fourOfAKind"
   | "smallStraight"
   | "largeStraight"
+  | "rowOf3"
+  | "rowOf4"
+  | "rowOf5"
   | "fullHouse"
   | "chance"
   | "yatzy";
@@ -39,6 +42,23 @@ export const upperCategoryIds: CategoryId[] = [
   "fives",
   "sixes",
 ];
+
+export const d20LowerCategoryIds: CategoryId[] = [
+  "onePair",
+  "twoPairs",
+  "threeOfAKind",
+  "fourOfAKind",
+  "rowOf3",
+  "rowOf4",
+  "rowOf5",
+  "fullHouse",
+  "chance",
+  "yatzy",
+];
+
+export function lowerCategoryIdsForSides(sides: number): CategoryId[] {
+  return sides === 20 ? d20LowerCategoryIds : lowerCategoryIds;
+}
 
 const faceCategoryNames = [
   "ones",
@@ -69,7 +89,7 @@ export function upperCategoryIdsForSides(sides: number): CategoryId[] {
 
 export function bonusThreshold(sides: number): number {
   const upperSum = (sides * (sides + 1)) / 2;
-  return 3 * upperSum;
+  return sides === 20 ? 1.5 * upperSum : 3 * upperSum;
 }
 
 export const lowerCategoryIds: CategoryId[] = [
@@ -112,6 +132,9 @@ export function emptyScores(): Scores {
     fourOfAKind: null,
     smallStraight: null,
     largeStraight: null,
+    rowOf3: null,
+    rowOf4: null,
+    rowOf5: null,
     fullHouse: null,
     chance: null,
     yatzy: null,
@@ -125,8 +148,8 @@ export function upperTotal(scores: Scores, sides = 6): number {
   );
 }
 
-export function lowerTotal(scores: Scores): number {
-  return lowerCategoryIds.reduce(
+export function lowerTotal(scores: Scores, sides = 6): number {
+  return lowerCategoryIdsForSides(sides).reduce(
     (total, category) => total + (scores[category] ?? 0),
     0,
   );
@@ -137,5 +160,5 @@ export function bonus(scores: Scores, sides = 6): number {
 }
 
 export function grandTotal(scores: Scores, sides = 6): number {
-  return upperTotal(scores, sides) + bonus(scores, sides) + lowerTotal(scores);
+  return upperTotal(scores, sides) + bonus(scores, sides) + lowerTotal(scores, sides);
 }

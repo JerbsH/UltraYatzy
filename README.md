@@ -38,7 +38,9 @@ The bonus is 50 points.
 | d8 | 1–8 | 108 |
 | d10 | 1–10 | 165 |
 | d12 | 1–12 | 234 |
-| d20 | 1–20 | 630 |
+| d20 | 1–20 | 315 (1.5× multiplier) |
+
+For d20 games, the lower section replaces Small Straight and Large Straight with Row of 3, Row of 4, and Row of 5. Score inputs allow up to 100 points per box.
 
 ## Supported languages
 

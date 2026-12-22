@@ -7,6 +7,7 @@ import {
   grandTotal,
   upperCategoryIdsForSides,
   upperTotal,
+  lowerCategoryIdsForSides,
 } from "../lib/yatzy";
 import { createGame, createPlayer, normalizeGame } from "../lib/game";
 import { categoryNamesByLanguage, texts } from "../lib/i18n";
@@ -59,7 +60,16 @@ test("uses die-sided upper categories and bonus thresholds", () => {
   assert.equal(bonusThreshold(8), 108);
   assert.equal(bonusThreshold(10), 165);
   assert.equal(bonusThreshold(12), 234);
-  assert.equal(bonusThreshold(20), 630);
+  assert.equal(bonusThreshold(20), 315);
+});
+
+test("uses d20 row categories and keeps straights out", () => {
+  const d20Categories = lowerCategoryIdsForSides(20);
+  assert.ok(d20Categories.includes("rowOf3"));
+  assert.ok(d20Categories.includes("rowOf4"));
+  assert.ok(d20Categories.includes("rowOf5"));
+  assert.ok(!d20Categories.includes("smallStraight"));
+  assert.ok(!d20Categories.includes("largeStraight"));
 });
 
 test("provides complete setup translations", () => {
@@ -78,7 +88,7 @@ test("provides all 20 category translations for every language", () => {
       "nines","tens","elevens","twelves","thirteens","fourteens","fifteens",
       "sixteens","seventeens","eighteens","nineteens","twenties",
       "onePair","twoPairs","threeOfAKind","fourOfAKind","smallStraight",
-      "largeStraight","fullHouse","chance","yatzy",
+      "largeStraight","rowOf3","rowOf4","rowOf5","fullHouse","chance","yatzy",
     ]) {
       assert.ok(categoryNamesByLanguage[language][category]?.trim());
     }

@@ -24,7 +24,7 @@ export const categoryNamesByLanguage: Record<
     thirteens:"Thirteens",fourteens:"Fourteens",fifteens:"Fifteens",sixteens:"Sixteens",seventeens:"Seventeens",
     eighteens:"Eighteens",nineteens:"Nineteens",twenties:"Twenties",
     onePair:"One Pair",twoPairs:"Two Pairs",threeOfAKind:"Three of a Kind",fourOfAKind:"Four of a Kind",
-    smallStraight:"Small Straight",largeStraight:"Large Straight",fullHouse:"Full House",chance:"Chance",yatzy:"Yatzy",
+    smallStraight:"Small Straight",largeStraight:"Large Straight",rowOf3:"Row of 3",rowOf4:"Row of 4",rowOf5:"Row of 5",fullHouse:"Full House",chance:"Chance",yatzy:"Yatzy",
   },
   fi: {
     ones:"Ykköset",twos:"Kakkoset",threes:"Kolmoset",fours:"Neloset",fives:"Viitoset",sixes:"Kuutoset",
@@ -32,7 +32,7 @@ export const categoryNamesByLanguage: Record<
     thirteens:"13",fourteens:"14",fifteens:"15",sixteens:"16",seventeens:"17",
     eighteens:"18",nineteens:"19",twenties:"20",
     onePair:"Yksi pari",twoPairs:"Kaksi paria",threeOfAKind:"Kolme samaa",fourOfAKind:"Neljä samaa",
-    smallStraight:"Pieni suora",largeStraight:"Suuri suora",fullHouse:"Täyskäsi",chance:"Sattuma",yatzy:"Yatzy",
+    smallStraight:"Pieni suora",largeStraight:"Suuri suora",rowOf3:"Rivi 3",rowOf4:"Rivi 4",rowOf5:"Rivi 5",fullHouse:"Täyskäsi",chance:"Sattuma",yatzy:"Yatzy",
   },
   sv: {
     ones:"Ettor",twos:"Tvåor",threes:"Treor",fours:"Fyror",fives:"Femmor",sixes:"Sexor",
@@ -40,7 +40,7 @@ export const categoryNamesByLanguage: Record<
     thirteens:"Tretton",fourteens:"Fjorton",fifteens:"Femton",sixteens:"Sexton",seventeens:"Sjutton",
     eighteens:"Arton",nineteens:"Nitton",twenties:"Tjugo",
     onePair:"Ett par",twoPairs:"Två par",threeOfAKind:"Tretal",fourOfAKind:"Fyrtal",
-    smallStraight:"Liten stege",largeStraight:"Stor stege",fullHouse:"Kåk",chance:"Chans",yatzy:"Yatzy",
+    smallStraight:"Liten stege",largeStraight:"Stor stege",rowOf3:"Rad av 3",rowOf4:"Rad av 4",rowOf5:"Rad av 5",fullHouse:"Kåk",chance:"Chans",yatzy:"Yatzy",
   },
   de: {
     ones:"Einser",twos:"Zweier",threes:"Dreier",fours:"Vierer",fives:"Fünfer",sixes:"Sechser",
@@ -48,7 +48,7 @@ export const categoryNamesByLanguage: Record<
     thirteens:"Dreizehn",fourteens:"Vierzehn",fifteens:"Fünfzehn",sixteens:"Sechzehn",seventeens:"Siebzehn",
     eighteens:"Achtzehn",nineteens:"Neunzehn",twenties:"Zwanzig",
     onePair:"Ein Paar",twoPairs:"Zwei Paare",threeOfAKind:"Dreierpasch",fourOfAKind:"Viererpasch",
-    smallStraight:"Kleine Straße",largeStraight:"Große Straße",fullHouse:"Full House",chance:"Chance",yatzy:"Yatzy",
+    smallStraight:"Kleine Straße",largeStraight:"Große Straße",rowOf3:"Reihe von 3",rowOf4:"Reihe von 4",rowOf5:"Reihe von 5",fullHouse:"Full House",chance:"Chance",yatzy:"Yatzy",
   },
 };
 
@@ -72,6 +72,7 @@ type Texts = {
   bonus: string;
   bonusPoints: string;
   playerName: string;
+  d20Notice: string;
 };
 
 export const texts: Record<Language, Texts> = {
@@ -95,6 +96,7 @@ export const texts: Record<Language, Texts> = {
     bonus: "Bonus",
     bonusPoints: "points",
     playerName: "name",
+    d20Notice: "Small adjustments have been made to the game to better fit the larger range of numbers",
   },
   fi: {
     startNewGame: "Aloita uusi peli",
@@ -116,6 +118,7 @@ export const texts: Record<Language, Texts> = {
     bonus: "Bonus",
     bonusPoints: "pistettä",
     playerName: "nimi",
+    d20Notice: "Peliin on tehty pieniä muutoksia paremman numerovälin sovittamiseksi",
   },
   sv: {
     startNewGame: "Starta ett nytt spel",
@@ -137,6 +140,7 @@ export const texts: Record<Language, Texts> = {
     bonus: "Bonus",
     bonusPoints: "poäng",
     playerName: "namn",
+    d20Notice: "Små justeringar har gjorts i spelet för att bättre passa det större talområdet",
   },
   de: {
     startNewGame: "Neues Spiel starten",
@@ -158,5 +162,6 @@ export const texts: Record<Language, Texts> = {
     bonus: "Bonus",
     bonusPoints: "Punkte",
     playerName: "Name",
+    d20Notice: "Für den größeren Zahlenbereich wurden kleine Anpassungen am Spiel vorgenommen",
   },
 };

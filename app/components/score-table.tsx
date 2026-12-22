@@ -4,7 +4,7 @@ import {
   bonus,
   CategoryId,
   grandTotal,
-  lowerCategoryIds,
+  lowerCategoryIdsForSides,
   lowerTotal,
   bonusThreshold,
   upperCategoryIdsForSides,
@@ -34,6 +34,7 @@ export default function ScoreTable({
   const categoryNames = categoryNamesByLanguage[language];
   const bestScore = Math.max(...players.map((player) => grandTotal(player.scores, dieSides)));
   const upperCategories = upperCategoryIdsForSides(dieSides);
+  const lowerCategories = lowerCategoryIdsForSides(dieSides);
 
   function scoreRow(category: CategoryId) {
     const isUpperCategory = upperCategoryIdsForSides(dieSides).includes(category);
@@ -48,7 +49,7 @@ export default function ScoreTable({
                 className="score-input"
                 type="number"
                 min={0}
-                max={isUpperCategory ? dieSides * 5 : 50}
+                max={dieSides === 20 ? 100 : isUpperCategory ? dieSides * 5 : 50}
                 inputMode="numeric"
                 value={value ?? ""}
                 placeholder="–"
@@ -60,7 +61,12 @@ export default function ScoreTable({
                   }
                   const next = Number(event.target.value);
                   if (Number.isFinite(next)) {
-                    const maxScore = isUpperCategory ? dieSides * 5 : 50;
+                    const maxScore =
+                      dieSides === 20
+                        ? 100
+                        : isUpperCategory
+                          ? dieSides * 5
+                          : 50;
                     onScoreChange(
                       player.id,
                       category,
@@ -127,11 +133,11 @@ export default function ScoreTable({
             <th>{t.lowerSection}</th>
             <td colSpan={players.length} aria-hidden="true" />
           </tr>
-          {lowerCategoryIds.map(scoreRow)}
+          {lowerCategories.map(scoreRow)}
           <tr className="total-row">
             <th scope="row">{t.lowerTotal}</th>
             {players.map((player) => (
-              <td key={player.id}>{lowerTotal(player.scores)}</td>
+              <td key={player.id}>{lowerTotal(player.scores, dieSides)}</td>
             ))}
           </tr>
           <tr className="grand-total">
