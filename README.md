@@ -62,7 +62,8 @@ Every score input accepts values from `0` to five times the selected die maximum
 - Swedish
 - German
 
-The language selector is available on the setup screen. The selection is saved with the game state.
+The language selector is available on the setup screen. The selection is saved with the game state.  
+Translations might have mistakes because of AI.
 
 ## Technology
 
@@ -75,21 +76,6 @@ The language selector is available on the setup screen. The selection is saved w
 - ESLint
 - GitHub Actions and GitHub Pages
 
-## Getting started
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
 
 ## GitHub Pages deployment
 
@@ -97,25 +83,6 @@ The repository is configured for static export under the `/UltraYatzy` base path
 Pushing to `main` runs the GitHub Actions workflow in
 `.github/workflows/deploy-pages.yml` and publishes `out/` with GitHub Pages.
 
-## Validation
-
-Run unit tests:
-
-```bash
-npm test
-```
-
-Run lint:
-
-```bash
-npm run lint
-```
-
-Create a production build:
-
-```bash
-npm run build
-```
 
 ## Reporting bugs and improvement suggestions
 
